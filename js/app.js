@@ -32,7 +32,7 @@ const mainSections = [
     slot: "upper-right",
     icon: "nodes",
     children: [
-      { id: "music", title: "Music", icon: "music", action: "url", url: "https://soundcloud.com/rexcoast" },
+      { id: "music", title: "Music", icon: "music", action: "url", url: "https://soundcloud.com/rexcoast/albums" },
       {
         id: "game",
         title: "Game",

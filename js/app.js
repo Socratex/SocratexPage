@@ -44,7 +44,7 @@ const mainSections = [
       },
       {
         id: "ai-pipeline",
-        title: "AI Pipeline",
+        title: "SocratexAI",
         icon: "nodes",
         action: "panel",
         url: "https://github.com/Socratex/SocratexAI",

@@ -21,7 +21,7 @@
 <summary>🤖 AI Engineering</summary>
 
 
-- AI pipeline design
+- AI agent workflow design
 - Multi-agent workflows
 - GPT, Codex, Claude, JetBrains AI, Hermes
 

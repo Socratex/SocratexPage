@@ -14,4 +14,4 @@ The goal is to make every run feel dynamic<br>without turning the game into repe
 
 So I'm building one around the things I value most in games:<br>playability, movement, combat, variety and systems that stay interesting.
 
-It's also a proving ground for my AI pipeline.<br>Because I don't know much about game-dev or Unity.
+It's also a proving ground for SocratexAI.<br>Because I don't know much about game-dev or Unity.

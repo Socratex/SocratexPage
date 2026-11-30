@@ -94,6 +94,6 @@ Started in Symfony 6 project, currently supporting very old legacy system.
 
 **Stack:** Symfony 6, CodeIgniter, PHP 5.6, PHP 8.4, SQL, Claude AI
 
-This is where I started working with AI<br>This is also where I started my personal project - AI Pipeline
+This is where I started working with AI<br>This is also where I started my personal project - SocratexAI
 
 </details>

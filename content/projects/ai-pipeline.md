@@ -1,22 +1,27 @@
-**SocratexAI** is my multipurpose multi-agent-compatible AI pipeline.
+**SocratexAI** is my personal set of rules for working with AI coding agents.<br>
+It runs on **Claude Code** and **Codex**.
 
-The idea is to keep AI involved through the whole engineering loop,<br>
-not just use it as a glorified "implement this" button.
+It started as a multi-step pipeline.<br>
+Today it's a small rule core instead:<br>
+short rules, a work flow kept as data, and a few scripts and hooks.
 
-The workflow covers things like:
+What it does:
 
-- problem clarification and verification
-- note-building and context gathering
-- borrowed > invented solution exploration
-- planning and architecture around best practices
-- implementation and code review
-- looking for further improvements after the task is already "done"
+- shared rules and one reply style for both agents
+- a work flow as an if-then table: clarify, plan, delegate, implement, check, review, commit
+- model routing: cheap models search and type, the strongest ones plan and review
+- a guard hook that blocks destructive commands and secret-file reads
+- skills, plus a loop that turns my corrections into reviewed rule edits
+- a ledger of every tool and method I weighed (142 so far: 85 adopted, 29 rejected, 28 open)
 
-Different agents can take different roles,<br>
-while the human stays responsible for context, decisions and verification.
+What it is not:
 
-The long-term goal is broader orchestration:<br>
-describe a problem, decompose it, select the right agents and tools,<br>
-then build and run a pipeline around it.
+- not a framework and not a benchmark winner<br>
+  (I have no measurements of its overall effect)
+- most rules are text the model follows, not enforced code<br>
+  (only the safety guard is enforced)
+- young, one author, built around how I work
 
-It's basically my attempt at making AI collaboration systematic instead of ad-hoc.
+The human stays responsible for context, decisions and verification.
+
+Open source, so you can take only the parts you need.

@@ -1302,6 +1302,10 @@ function activateSection(id) {
   }
 
   activeSectionId = id;
+  if (mobileMapQuery.matches) {
+    pushNavState("section");
+  }
+
   const section = mainSections.find((item) => item.id === id);
   mapStage.classList.toggle("is-mobile-subview", mobileMapQuery.matches);
   renderSubNodes(section);
@@ -1335,7 +1339,7 @@ function handleLogoClick() {
   }
 
   if (activeSectionId) {
-    leaveMobileSubview();
+    requestLeaveSubview();
     return;
   }
 
@@ -1344,7 +1348,7 @@ function handleLogoClick() {
 
 async function handleChildAction(child) {
   if (child.action === "back") {
-    leaveMobileSubview();
+    requestLeaveSubview();
     return;
   }
 
@@ -1365,6 +1369,10 @@ async function handleChildAction(child) {
   updateDetailsToggle();
   setPanelLink(child);
   contentPanel.classList.toggle("is-media-panel", Boolean(child.media));
+  if (overlay.hidden) {
+    pushNavState("overlay");
+  }
+
   overlay.hidden = false;
   document.body.classList.add("has-overlay");
   closeButton.focus();
@@ -1533,7 +1541,42 @@ function leaveMobileSubview() {
   syncMap();
 }
 
+// Browser history mirrors the navigation depth (map -> section -> content panel), so the
+// phone's back button steps out one level instead of leaving the page.
+function pushNavState(kind) {
+  window.history.pushState({ nav: kind }, "");
+}
+
+function requestLeaveSubview() {
+  if (window.history.state?.nav === "section") {
+    window.history.back();
+    return;
+  }
+
+  leaveMobileSubview();
+}
+
 function closeOverlay() {
+  if (window.history.state?.nav === "overlay") {
+    window.history.back();
+    return;
+  }
+
+  hideOverlay();
+}
+
+function handlePopState() {
+  if (!overlay.hidden) {
+    hideOverlay();
+    return;
+  }
+
+  if (activeSectionId && mobileMapQuery.matches) {
+    leaveMobileSubview();
+  }
+}
+
+function hideOverlay() {
   contentLoadToken += 1;
   overlay.hidden = true;
   document.body.classList.remove("has-overlay");
@@ -1609,6 +1652,7 @@ document.addEventListener("keydown", (event) => {
     closeOverlay();
   }
 });
+window.addEventListener("popstate", handlePopState);
 window.addEventListener("resize", syncMap);
 window.addEventListener("load", syncMap);
 window.addEventListener("load", syncBackgroundVideo);

@@ -215,6 +215,9 @@ const subnodeLayer = document.querySelector(".subnode-layer");
 const connectorLayer = document.querySelector(".connector-layer");
 const tileLightField = document.querySelector(".tile-light-field");
 const backgroundVideo = document.querySelector(".background-video");
+const VIDEO_READY_TIMEOUT_MS = 2500;
+const videoReadyCallbacks = [];
+let videoReady = !backgroundVideo || backgroundVideo.readyState >= 3;
 const mapStage = document.querySelector(".map-stage");
 const logoTile = document.querySelector(".logo-tile");
 const logo = document.querySelector(".logo-mark");
@@ -1178,6 +1181,27 @@ function syncTileLights() {
   tileLightField.style.webkitMaskImage = gradients.map((gradient) => gradient.mask).join(", ");
 }
 
+// The ignition flicker is repaint-heavy, so it waits until the background video can play
+// (or a timeout passes) instead of competing with the first download and decode.
+function markVideoReady() {
+  videoReady = true;
+  videoReadyCallbacks.splice(0).forEach((callback) => callback());
+}
+
+function afterVideoReady(callback) {
+  if (videoReady) {
+    callback();
+    return;
+  }
+
+  videoReadyCallbacks.push(callback);
+}
+
+if (!videoReady) {
+  backgroundVideo.addEventListener("canplay", markVideoReady, { once: true });
+  window.setTimeout(markVideoReady, VIDEO_READY_TIMEOUT_MS);
+}
+
 function syncBackgroundVideo() {
   if (!backgroundVideo) {
     return;
@@ -1196,7 +1220,7 @@ function renderMainNodes() {
   });
 
   nodeLayer.replaceChildren(fragment);
-  window.requestAnimationFrame(igniteMainNodes);
+  afterVideoReady(() => window.requestAnimationFrame(igniteMainNodes));
 }
 
 function renderSubNodes(section, options = {}) {
@@ -1548,7 +1572,7 @@ function syncMap() {
 renderMainNodes();
 syncMap();
 syncBackgroundVideo();
-igniteElement(logoTile.querySelector(".hex-content"), "logo");
+afterVideoReady(() => igniteElement(logoTile.querySelector(".hex-content"), "logo"));
 
 logo.addEventListener("error", handleLogoFallback);
 logoTile.addEventListener("mouseenter", clearActiveBranch);

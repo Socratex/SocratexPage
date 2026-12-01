@@ -616,6 +616,7 @@ button {
 .hex.is-igniting,
 .logo-tile .hex-content.is-igniting {
   transition: transform 180ms ease !important;
+  will-change: opacity, filter;
 }
 
 .hex.is-lit,

@@ -691,11 +691,31 @@ function buildIgnitionSequence(profile) {
   return sequence;
 }
 
+// Large blurred drop-shadows are re-rasterized every flicker frame, which is what makes
+// low-end devices stutter. Hex tiles are clip-path'ed, so their outer glow was never visible:
+// they get brightness/saturate only. Other elements keep just the first (small) glow.
+function splitIgnitionFilter(filter) {
+  const shadowStart = filter.indexOf("drop-shadow(");
+  if (shadowStart === -1) {
+    return { plain: filter, glow: filter };
+  }
+
+  const plain = filter.slice(0, shadowStart).trim();
+  const firstShadow = filter.slice(shadowStart).match(/^drop-shadow\((?:[^()]|\([^)]*\))*\)/);
+  return { plain, glow: firstShadow ? `${plain} ${firstShadow[0]}` : plain };
+}
+
+Object.values(ignitionStates).forEach((state) => {
+  const { plain, glow } = splitIgnitionFilter(state.filter);
+  state.plainFilter = plain;
+  state.glowFilter = glow;
+});
+
 function applyIgnitionState(element, stateName) {
   const state = ignitionStates[stateName] || ignitionStates.stable;
 
   element.style.opacity = state.opacity;
-  element.style.filter = state.filter;
+  element.style.filter = element.classList.contains("hex") ? state.plainFilter : state.glowFilter;
 }
 
 function clearIgnition(element) {

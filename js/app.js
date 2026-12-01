@@ -38,7 +38,7 @@ const mainSections = [
         title: "Game",
         icon: "game",
         action: "panel",
-        url: "https://sites.google.com/view/riftbound",
+        url: "https://sites.google.com/view/riftbound/en",
         linkLabel: "Open Riftbound",
         contentPath: "content/projects/game.md",
       },
